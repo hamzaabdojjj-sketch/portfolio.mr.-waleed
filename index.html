@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlTag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-ar="Mr. Walid Diaa | Dean of Chemistry" data-en="Mr. Walid Diaa | Dean of Chemistry">Mr. Walid Diaa | Dean of Chemistry</title>
+    <!-- Cairo خط -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #059669;
+            --primary-glow: rgba(5, 150, 105, 0.4);
+            --accent: #34d399;
+            --accent-glow: rgba(52, 211, 153, 0.4);
+            --bg-dark: #060908;
+            --bg-card: rgba(13, 27, 20, 0.85);
+            --border-color: rgba(52, 211, 153, 0.15);
+            --text-main: #f0fdf4;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.8;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* زر تبديل اللغة القائم */
+        .lang-switch-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 15px var(--primary-glow);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .lang-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 0 25px var(--primary-glow);
+            transform: translateY(-2px);
+        }
+
+        /* الهيدر الشخصي */
+        header {
+            text-align: center;
+            padding: 6rem 1rem 3rem;
+            position: relative;
+        }
+
+        .profile-img-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            box-shadow: 0 0 30px var(--primary-glow);
+            animation: pulse-glow 3s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 20px var(--primary-glow); }
+            100% { box-shadow: 0 0 40px var(--accent-glow); }
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #111;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        header h1 span {
+            color: var(--accent);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(5, 150, 105, 0.1);
+            border: 1px solid var(--border-color);
+            padding: 8px 20px;
+            border-radius: 50px;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        /* الإحصائيات */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem 1rem;
+            border-radius: 16px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* الأقسام العامة */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--accent);
+        }
+
+        .quote-box {
+            background: rgba(52, 211, 153, 0.05);
+            border-right: 4px solid var(--primary);
+            padding: 1.2rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            color: var(--text-main);
+        }
+
+        body.ltr .quote-box {
+            border-right: none;
+            border-left: 4px solid var(--primary);
+            border-radius: 12px 0 0 12px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        /* شبكة الخدمات أو المميزات */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .feature-item:hover {
+            background: rgba(5, 150, 105, 0.05);
+            border-color: var(--accent);
+        }
+
+        .feature-item i {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* وسائل التواصل الاجتماعي */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            color: #fff;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
+        .telegram { background: linear-gradient(135deg, #0088cc, #005c8a); }
+
+        .social-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(0, 136, 204, 0.4);
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            background-color: #030504;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer p span {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 4rem 1rem 2rem; }
+            header h1 { font-size: 2rem; }
+            .stats-bar { grid-template-columns: 1fr; }
+            .card { padding: 1.8rem; }
+            .lang-switch-container { top: 15px; left: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- زر تبديل اللغة -->
+    <div class="lang-switch-container">
+        <button class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()">
+            <i class="fa-solid fa-globe"></i> <span id="langText">English</span>
+        </button>
+    </div>
+
+    <!-- رأس الصفحة والصورة الشخصية -->
+    <header>
+        <div class="profile-img-container">
+            <!-- الصورة مدمجة بالكامل لتعمل مباشرة بدون أخطاء -->
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop" alt="Mr. Walid Diaa" id="profileImg">
+        </div>
+        <h1 id="mainTitle">Mr. Walid <span id="titleHighlight">Diaa</span></h1>
+        <div class="badge" id="mainBadge">
+            <i class="fa-solid fa-flask-vial"></i> <span data-ar="عميد الكيمياء | DEAN OF CHEMISTRY" data-en="DEAN OF CHEMISTRY | عميد الكيمياء">عميد الكيمياء | DEAN OF CHEMISTRY</span>
+        </div>
+    </header>
+
+    <!-- شريط الإحصائيات -->
+    <div class="stats-bar">
+        <div class="stat-card">
+            <h3>+12</h3>
+            <p data-ar="سنوات الخبرة" data-en="Years Experience">سنوات الخبرة</p>
+        </div>
+        <div class="stat-card">
+            <h3>+10K</h3>
+            <p data-ar="طالب متميز" data-en="Outstanding Students">طالب متميز</p>
+        </div>
+        <div class="stat-card">
+            <h3>100%</h3>
+            <p data-ar="فهم وتحليل" data-en="Understanding & Analysis">فهم وتحليل</p>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        
+        <!-- نبذة عن المعلم -->
+        <div class="card">
+            <h2 id="aboutTitle"><i class="fa-solid fa-graduation-cap"></i> <span data-ar="عن عميد الكيمياء" data-en="About Dean of Chemistry">عن عميد الكيمياء</span></h2>
+            <div class="quote-box" id="quoteText">
+                "الكيمياء ليست مجرد معادلات تُحفظ، بل هي لغة الكون وفلسفة التحول الطبيعي لكل ما حولنا"
+            </div>
+            <p id="aboutDesc1" data-ar="يُعتبر الأستاذ وليد ضياء المعروف بلقب (عميد الكيمياء) واحداً من أبرز الأساتذة والخبراء في تبسيط وتدريس علم الكيمياء بكل فروعها لأبنائنا الطلاب بأعلى معايير الجودة الفكرية والأكاديمية." data-en="Mr. Walid Diaa, known as the (Dean of Chemistry), is considered one of the most prominent teachers and experts in simplifying and teaching chemistry in all its branches to our students with the highest standards of intellectual and academic quality.">
+                يُعتبر الأستاذ وليد ضياء المعروف بلقب (عميد الكيمياء) واحداً من أبرز الأساتذة والخبراء في تبسيط وتدريس علم الكيمياء بكل فروعها لأبنائنا الطلاب بأعلى معايير الجودة الفكرية والأكاديمية.
+            </p>
+            <p id="aboutDesc2" data-ar="يهدف دائماً لخلق جيل واع وقادر على ربط المفاهيم الكيميائية بالحياة العملية والامتحانات النهائية بكل ثقة واقتدار، محولاً الصعب إلى متعة علمية حقيقية." data-en="He always aims to create a conscious generation capable of connecting chemical concepts with practical life and final exams with complete confidence and competence, turning the difficult into a true scientific pleasure.">
+                يهدف دائماً لخلق جيل واع وقادر على ربط المفاهيم الكيميائية بالحياة العملية والامتحانات النهائية بكل ثقة واقتدار، محولاً الصعب إلى متعة علمية حقيقية.
+            </p>
+        </div>
+
+        <!-- المميزات والخدمات التعليمية -->
+        <div class="card">
+            <h2 id="servicesTitle"><i class="fa-solid fa-atom"></i> <span data-ar="تبسيط الكيمياء والبرامج التعليمية" data-en="Chemistry Simplification & Programs">تبسيط الكيمياء والبرامج التعليمية</span></h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                    <h3 id="serv1Title" data-ar="شرح تفاعلي مبسط" data-en="Interactive Explanation">شرح تفاعلي مبسط</h3>
+                    <p id="serv1Desc" data-ar="تبسيط أصعب المعادلات والمسائل بقواعد سلسة وسريعة." data-en="Simplifying the most difficult equations and problems with smooth and fast rules."></p>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                    <h3 id="serv2Title" data-ar="متابعة واختبارات دورية" data-en="Periodic Tests & Follow-up">متابعة واختبارات دورية</h3>
+                    <p id="serv2Desc" data-ar="تقييم مستمر لمستوى الطالب لضمان الدرجة النهائية." data-en="Continuous assessment of the student's level to ensure the final grade."></p>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-brain"></i>
+                    <h3 id="serv3Title" data-ar="تطوير التفكير التحليلي" data-en="Analytical Thinking Development">تطوير التفكير التحليلي</h3>
+                    <p id="serv3Desc" data-ar="التدريب على نظام التقييم الحديث وأسئلة الفهم العميقة." data-en="Training on the modern evaluation system and deep understanding questions."></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- وسائل التواصل -->
+        <div class="card" style="text-align: center;">
+            <h2 id="contactTitle" style="justify-content: center;"><i class="fa-solid fa-headset"></i> <span data-ar="تواصل مع عميد الكيمياء" data-en="Connect with Dean of Chemistry">تواصل مع عميد الكيمياء</span></h2>
+            <p id="contactDesc" data-ar="احجز مكانك الآن واستفسر عن تفاصيل الحصص والمواعيد." data-en="Book your place now and inquire about class details and schedules."></p>
+            <div class="social-links">
+                <a href="https://wa.me/" target="_blank" class="social-btn whatsapp">
+                    <i class="fa-brands fa-whatsapp fa-lg"></i> <span data-ar="واتساب" data-en="WhatsApp">واتساب</span>
+                </a>
+                <a href="https://t.me/" target="_blank" class="social-btn telegram">
+                    <i class="fa-brands fa-telegram fa-lg"></i> <span data-ar="تيليجرام" data-en="Telegram">تيليجرام</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <p><span id="footerText" data-ar="تم تصميم وتطوير الموقع بكل إتقان بواسطة abdoelrhman hamza" data-en="Designed and developed with excellence by abdoelrhman hamza">تم تصميم وتطوير الموقع بكل إتقان بواسطة abdoelrhman hamza</span></p>
+    </footer>
+
+    <!-- سكربت تغيير اللغة -->
+    <script>
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            const htmlTag = document.getElementById('htmlTag');
+            const langText = document.getElementById('langText');
+            
+            if (currentLang === 'ar') {
+                currentLang = 'en';
+                htmlTag.setAttribute('lang', 'en');
+                htmlTag.setAttribute('dir', 'ltr');
+                document.body.classList.add('ltr');
+                langText.innerText = 'العربية';
+            } else {
+                currentLang = 'ar';
+                htmlTag.setAttribute('lang', 'ar');
+                htmlTag.setAttribute('dir', 'rtl');
+                document.body.classList.remove('ltr');
+                langText.innerText = 'English';
+            }
+
+            // تحديث كل النصوص التي تحتوي على سمات اللغات
+            document.querySelectorAll('[data-ar]').forEach(element => {
+                const text = element.getAttribute(`data-${currentLang}`);
+                if (text) {
+                    element.innerText = text;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
